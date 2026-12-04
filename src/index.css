@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #174D32;
+  --color-forest-dark: #0F3522;
+  --color-leaf: #39834B;
+  --color-gold: #E8B94F;
+  --color-gold-light: #F5D98E;
+  --color-cream: #F7F1E3;
+  --color-cream-soft: #FBF8F0;
+  --color-earth: #C66A45;
+  --color-sage: #9BBF82;
+  --font-brand: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F7F1E3;
+    color: #174D32;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom botanical animations */
+@keyframes floatLeafSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+
+@keyframes floatLeafReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(-7deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatLeafSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatLeafReverse 7.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-up-delay-1 {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-fade-in-up-delay-3 {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+/* Subtle botanical SVG pattern overlay */
+.botanical-pattern {
+  background-image: radial-gradient(rgba(57, 131, 75, 0.08) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.botanical-pattern-dark {
+  background-color: #174D32;
+  background-image:
+    radial-gradient(rgba(232, 185, 79, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #0F3522 0%, #174D32 55%, #215c3d 100%);
+  background-size: 32px 32px, 100% 100%;
+}
